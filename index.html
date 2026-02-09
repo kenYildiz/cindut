@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Perhitungan HPP Persediaan</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff7a00, #ffb347);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background: #ffffff;
+  width: 600px;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 20px 45px rgba(0,0,0,.25);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 10px;
+  background: #ff7a00;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e66a00;
+}
+
+.hasil {
+  margin-top: 20px;
+  display: none;
+}
+
+.box {
+  background: #f4f4f4;
+  padding: 15px;
+  border-radius: 12px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.step {
+  background: #ffffff;
+  border-left: 5px solid #ff7a00;
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Aplikasi Perhitungan HPP</h2>
+  <div class="subtitle">FIFO • LIFO • Rata-rata</div>
+
+  <input type="text" id="nama" placeholder="Masukkan Nama">
+  <input type="text" id="kode" placeholder='Ketik: "ircham ganteng"'>
+
+  <button onclick="hitung()">Masuk & Hitung</button>
+
+  <div class="hasil" id="hasil">
+    <div class="box">
+      <b id="judul"></b>
+    </div>
+
+    <div class="box" id="hasilAngka"></div>
+
+    <div class="box">
+      <b>Langkah-langkah Perhitungan:</b>
+
+      <div class="step">
+        <b>1. Data Persediaan</b><br>
+        - 20 unit × 2.500.000 = 50.000.000<br>
+        - 25 unit × 2.600.000 = 65.000.000<br>
+        - 40 unit × 2.650.000 = 106.000.000
+      </div>
+
+      <div class="step">
+        <b>2. Jumlah Unit Terjual</b><br>
+        = 50 unit
+      </div>
+
+      <div class="step">
+        <b>3. FIFO</b><br>
+        20×2.500.000 + 25×2.600.000 + 5×2.650.000<br>
+        = <b>Rp 128.250.000</b>
+      </div>
+
+      <div class="step">
+        <b>4. LIFO</b><br>
+        40×2.650.000 + 10×2.600.000<br>
+        = <b>Rp 132.000.000</b>
+      </div>
+
+      <div class="step">
+        <b>5. Rata-rata</b><br>
+        Total biaya ÷ total unit = 221.250.000 ÷ 85<br>
+        = 2.603.000 × 50<br>
+        = <b>Rp 130.150.000</b>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function hitung() {
+  const nama = document.getElementById("nama").value;
+  const kode = document.getElementById("kode").value;
+
+  if (kode !== "ircham ganteng") {
+    alert("Kode salah! Harus ketik: ircham ganteng");
+    return;
+  }
+
+  if (nama === "") {
+    alert("Nama wajib diisi!");
+    return;
+  }
+
+  // Perhitungan
+  const fifo = 128250000;
+  const lifo = 132000000;
+  const avg = 130150000;
+
+  document.getElementById("judul").innerText =
+    "Hasil Perhitungan HPP - " + nama;
+
+  document.getElementById("hasilAngka").innerHTML = `
+    <b>HPP FIFO:</b> Rp ${fifo.toLocaleString()}<br>
+    <b>HPP LIFO:</b> Rp ${lifo.toLocaleString()}<br>
+    <b>HPP Rata-rata:</b> Rp ${avg.toLocaleString()}
+  `;
+
+  document.getElementById("hasil").style.display = "block";
+}
+</script>
+
+</body>
+</html>
